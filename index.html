@@ -172,12 +172,12 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
   <div class="ws">
     <div class="medal rv" aria-hidden="true">
       <svg viewBox="0 0 400 400">
-        <defs>
-          <radialGradient id="gd" cx="40%" cy="35%"><stop offset="0" stop-color="#ffe0b8"/><stop offset=".5" stop-color="#f4a261"/><stop offset="1" stop-color="#9a5320"/></radialGradient>
-        </defs>
-        <g class="ring"><circle cx="200" cy="200" r="186" fill="none" stroke="#f4a261" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
+                <g class="ring"><circle cx="200" cy="200" r="186" fill="none" stroke="#f4a261" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
         <circle cx="200" cy="200" r="168" fill="none" stroke="#4cc9f0" stroke-opacity=".25" stroke-width="1" stroke-dasharray="40 14"/></g>
-        <circle cx="200" cy="200" r="138" fill="url(#gd)"/>
+        <circle cx="200" cy="200" r="138" fill="#b8692a"/>
+        <circle cx="194" cy="192" r="128" fill="#e08c45"/>
+        <circle cx="186" cy="182" r="112" fill="#f4a261"/>
+        <ellipse cx="160" cy="140" rx="70" ry="44" fill="#ffe0b8" fill-opacity=".45"/>
         <circle cx="200" cy="200" r="118" fill="none" stroke="#fff3e0" stroke-opacity=".5" stroke-width="2"/>
         <text x="200" y="198" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="110" fill="#2a1505">1</text>
         <text x="200" y="240" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="20" fill="#2a1505" letter-spacing="2">ER RÉGIONAL</text>
@@ -360,7 +360,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .tk a.w:hover{border-color:var(--ok);transform:translateY(-3px)}.tk a.w:hover .go{background:var(--ok);color:#0d1f14}
 .tk a.w::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(87,211,140,.18),transparent 65%);opacity:0;transition:opacity .3s}.tk a.w:hover::before{opacity:1}
 .thm .note{color:var(--mut);font-size:13px;margin-top:14px;font-family:"JetBrains Mono",monospace}
-@media(max-width:900px){.thm{grid-template-columns:minmax(0,1fr)}.gauge{max-width:260px}.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk .w{grid-column:span 2}}
+@media(max-width:900px){.thm{grid-template-columns:minmax(0,1fr)}.gauge{max-width:260px}.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk .w{grid-column:span 2}.tk .lg,.tk .lg:has(.diamond){grid-column:span 2}.lang div{grid-template-columns:80px minmax(0,1fr) 90px}}
 </style>
 <section id="thm"><div class="wrap">
   <h2 class="rv">Cybersécurité sur TryHackMe</h2>
