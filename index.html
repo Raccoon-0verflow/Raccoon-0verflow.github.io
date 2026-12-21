@@ -281,6 +281,11 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .pj p{color:var(--mut);font-size:15.5px;margin:12px 0 16px}
 .pj .tg{display:flex;flex-wrap:wrap;gap:6px}
 .pj .tg span{font-size:12.5px;padding:4px 9px;border-radius:6px;background:var(--bg);color:#d3dae6;font-family:"JetBrains Mono",monospace}
+.pj .pjgo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 18px;border-radius:10px;background:var(--acc);color:#1a1206;font-weight:700;font-size:15px;border:1px solid var(--acc);transition:transform .15s,box-shadow .2s,background .2s}
+.pj .pjgo svg{width:18px;height:18px;fill:currentColor;flex:none}
+.pj .pjgo span{transition:transform .2s}
+.pj .pjgo:hover{text-decoration:none;background:#f7b47b;box-shadow:0 0 0 4px rgba(244,162,97,.25);transform:translateY(-2px)}
+.pj .pjgo:hover span{transform:translateX(4px)}
 </style>
 <section id="projets"><div class="wrap">
   <h2 class="rv">Projets</h2>
@@ -462,7 +467,7 @@ const projets=[
  {c:'ia',i:'body',t:'Anatomie 3D interactive',s:'prototype',d:'Une appli qui montre le corps humain en couches (peau, muscles, os) et affiche en temps réel les muscles sollicités selon la posture. Premier prototype : coude avec biceps et triceps colorés selon leur activation.',g:['Blender','Unity','C#','Z-Anatomy','MediaPipe']},
  {c:'dev',i:'web',t:'Proxmox Manager',s:'appli web',d:'Une application web pour piloter Proxmox à distance : authentification JWT, cycle de vie des VM, snapshots, métriques en temps réel.',g:['FastAPI','Python','JWT','Docker Compose']},
  {c:'infra',i:'chart',t:'Supervision Windows',s:'déployé',d:'Une stack de supervision complète installée en PowerShell : windows_exporter, Prometheus et des tableaux de bord Grafana filtrables par serveur.',g:['Prometheus','Grafana','PowerShell']},
- {c:'iot',i:'qt',t:'Raspberry Pi & capteurs',s:'projet de 8 semaines',d:'Une application Qt/C++ sur Raspberry Pi qui lit des capteurs I2C et SPI, communique en TCP et RS232, avec une carte d\'extension PCB conçue pour l\'occasion.',g:['Qt','C++','I2C/SPI','RS232','PCB']},
+ {c:'iot',i:'qt',t:'Raspberry Pi & capteurs',s:'projet de 8 semaines',d:'Une application Qt/C++ sur Raspberry Pi qui lit des capteurs I2C et SPI, communique en TCP et RS232, avec une carte d\'extension PCB conçue pour l\'occasion.',g:['Qt','C++','I2C/SPI','RS232','PCB'],u:'https://github.com/Raccoon-0verflow/projet-qt'},
  {c:'dev',i:'cards',t:'Applications de révision',s:'utilisées au quotidien',d:'Je crée mes propres applis pour réviser mes cours de BTS : quiz, fiches et petites simulations interactives, rangés par matière dans un portail unique.',g:['HTML/CSS','JavaScript','Python']}
 ];
 const skills=[
@@ -496,7 +501,7 @@ const perso=[
 
 /* ---------- rendu ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article></div>`).join('');
+$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="pjgo" href="${esc(p.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Voir le projet sur GitHub<span aria-hidden="true">→</span></a>`:''}</article></div>`).join('');
 $('#sk').innerHTML=skills.map(([h,p])=>`<div class="rv"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 const t2=tape.concat(tape).map(x=>`<span>${esc(x)}</span>`).join('');
 $('#mq1').innerHTML=t2;$('#mq2').innerHTML=tape.slice().reverse().concat(tape.slice().reverse()).map(x=>`<span>${esc(x)}</span>`).join('');
