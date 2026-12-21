@@ -48,13 +48,14 @@ a.pc,a.badge{display:block;color:inherit;text-decoration:none}a.pc:hover,a.badge
 
 <style>
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:60}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(27,24,33,.75);border-bottom:1px solid transparent;transition:border-color .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(27,24,33,.92);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 nav.sc{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 nav .logo{font-weight:700;color:var(--ink);font-size:18px}
 nav .logo b{color:var(--acc)}
 nav .links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav .links a{color:var(--mut);padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav .links a{color:#e4dff0;padding:8px 12px;border-radius:8px;font-size:15.5px;font-weight:500;white-space:nowrap}
+nav .links a.on{color:var(--acc);background:var(--card)}
 nav .links a:hover,nav .links a.on{color:var(--ink);background:var(--card);text-decoration:none}
 #burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
 #burger svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
@@ -81,10 +82,10 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:var(--card);text-
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(87,211,140,0)}100%{box-shadow:0 0 0 0 rgba(87,211,140,0)}}
 h1{font-size:clamp(44px,7.5vw,92px);line-height:.98;margin:22px 0 20px;letter-spacing:-.035em}
 h1 .g{position:relative;display:inline-block;color:var(--acc)}
-h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacity:.8}
+h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
 h1 .g::before{color:var(--acc2);animation:gl 3.2s infinite steps(1);clip-path:inset(0 0 60% 0)}
 h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path:inset(55% 0 0 0)}
-@keyframes gl{0%,88%,100%{transform:none}90%{transform:translate(-4px,1px)}93%{transform:translate(3px,-2px)}96%{transform:translate(-2px,0)}}
+@keyframes gl{0%,88%,97%,100%{transform:none;opacity:0}90%{transform:translate(-4px,1px);opacity:.85}93%{transform:translate(3px,-2px);opacity:.85}96%{transform:translate(-2px,0);opacity:.85}}
 .sub{font-size:clamp(18px,2.2vw,22px);color:var(--mut);max-width:34ch;margin:0 0 32px}
 .sub strong{color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -317,16 +318,18 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .badge small{font-family:"JetBrains Mono",monospace;color:var(--acc2);font-size:12.5px}
 .badge h3{margin:6px 0 4px;font-size:19px}.badge p{margin:0;color:var(--mut);font-size:14.5px}
 .lang{display:grid;gap:14px;margin-top:44px;max-width:640px}
-.lang div{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:14px;align-items:center;font-size:15.5px}
-.lang i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
-.lang i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.lang span{color:var(--mut);font-size:14px}
+.lang>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:15.5px}
+.cecrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cecrl i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;padding:5px 0;width:42px;text-align:center;border-radius:8px;border:1px solid var(--line);color:var(--mut)}
+.cecrl i.ok{background:rgba(244,162,97,.14);border-color:rgba(244,162,97,.45);color:var(--ink)}
+.cecrl i.cur{background:var(--acc);border-color:var(--acc);color:#1a1206;font-weight:600}
+.cecrl span{color:var(--mut);font-size:14px;margin-left:6px}
 </style>
 <section id="certifs"><div class="wrap">
   <h2 class="rv">Certifications, formations &amp; langues</h2>
   <p class="lead rv">Techniques et humaines. Mes badges vérifiables sont sur <a href="https://www.credly.com/users/maxime-russier-byelousov">mon profil Credly</a>.</p>
   <div class="ct" id="ct"></div>
-  <h3 class="rv" style="margin:56px 0 0;font-size:22px">Langues</h3>
+  <h3 class="rv" style="margin:56px 0 0;font-size:22px">Langues <small style="font-weight:400;color:var(--mut);font-size:14px">(niveaux du cadre européen CECRL)</small></h3>
   <div class="lang rv" id="lang"></div>
 </div></section>
 
@@ -378,7 +381,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .tk a.w:hover{border-color:var(--ok);transform:translateY(-3px)}.tk a.w:hover .go{background:var(--ok);color:#0d1f14}
 .tk a.w::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(87,211,140,.18),transparent 65%);opacity:0;transition:opacity .3s}.tk a.w:hover::before{opacity:1}
 .thm .note{color:var(--mut);font-size:13px;margin-top:14px;font-family:"JetBrains Mono",monospace}
-@media(max-width:900px){.thm{grid-template-columns:minmax(0,1fr)}.gauge{max-width:260px}.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk .w{grid-column:span 2}.tk .lg,.tk .lg:has(.diamond){grid-column:span 2}.lang div{grid-template-columns:80px minmax(0,1fr) 90px}}
+@media(max-width:900px){.thm{grid-template-columns:minmax(0,1fr)}.gauge{max-width:260px}.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk .w{grid-column:span 2}.tk .lg,.tk .lg:has(.diamond){grid-column:span 2}.lang>div{grid-template-columns:minmax(0,1fr)}.lang>div{gap:8px}}
 </style>
 <section id="thm"><div class="wrap">
   <h2 class="rv">Cybersécurité sur TryHackMe</h2>
@@ -455,11 +458,11 @@ const ico={
 const projets=[
  {c:'infra',i:'srv',t:'Plateforme de révision WorldSkills',s:'v28 · en production',d:'Ma plateforme Docker pour préparer la compétition : TP réseau, révision quotidienne de commandes, cours de mes profs rangés par enseignant, outil de diagnostic de mes VM. Remise à mon professeur comme projet de fin d\'année.',g:['Docker','Python','HTML/CSS','Cisco IOS']},
  {c:'infra',i:'net',t:'Homelab Proxmox + GNS3',s:'tourne 24/7',d:'Un nœud Proxmox VE (i9, 32 Go) qui héberge mes VM d\'entraînement Windows/Linux et un serveur GNS3 avec les vraies images IOSv, plus un correcteur aussi strict qu\'un jury.',g:['Proxmox VE','GNS3','IOSv','Windows Server','Debian']},
- {c:'ia',i:'mic',t:'JARVIS',s:'en développement',d:'Mon assistant vocal personnel, 100 % local : mot de réveil, reconnaissance vocale, LLM local via Ollama, et actions sur le PC (ouvrir des dossiers, lancer des applis, chercher, faire un récap de cours).',g:['Python','Ollama','STT','LLM local'],u:'https://github.com/Raccoon-0verflow/Jarvis'},
+ {c:'ia',i:'mic',t:'JARVIS',s:'en développement',d:'Mon assistant vocal personnel, 100 % local : mot de réveil, reconnaissance vocale, LLM local via Ollama, et actions sur le PC (ouvrir des dossiers, lancer des applis, chercher, faire un récap de cours).',g:['Python','Ollama','STT','LLM local']},
  {c:'ia',i:'body',t:'Anatomie 3D interactive',s:'prototype',d:'Une appli qui montre le corps humain en couches (peau, muscles, os) et affiche en temps réel les muscles sollicités selon la posture. Premier prototype : coude avec biceps et triceps colorés selon leur activation.',g:['Blender','Unity','C#','Z-Anatomy','MediaPipe']},
- {c:'dev',i:'web',t:'Proxmox Manager',s:'appli web',d:'Une application web pour piloter Proxmox à distance : authentification JWT, cycle de vie des VM, snapshots, métriques en temps réel.',g:['FastAPI','Python','JWT','Docker Compose'],u:'https://github.com/Raccoon-0verflow/pve-manager'},
+ {c:'dev',i:'web',t:'Proxmox Manager',s:'appli web',d:'Une application web pour piloter Proxmox à distance : authentification JWT, cycle de vie des VM, snapshots, métriques en temps réel.',g:['FastAPI','Python','JWT','Docker Compose']},
  {c:'infra',i:'chart',t:'Supervision Windows',s:'déployé',d:'Une stack de supervision complète installée en PowerShell : windows_exporter, Prometheus et des tableaux de bord Grafana filtrables par serveur.',g:['Prometheus','Grafana','PowerShell']},
- {c:'iot',i:'qt',t:'Raspberry Pi & capteurs',s:'projet de 8 semaines',d:'Une application Qt/C++ sur Raspberry Pi qui lit des capteurs I2C et SPI, communique en TCP et RS232, avec une carte d\'extension PCB conçue pour l\'occasion.',g:['Qt','C++','I2C/SPI','RS232','PCB'],u:'https://github.com/Raccoon-0verflow/projet-qt'},
+ {c:'iot',i:'qt',t:'Raspberry Pi & capteurs',s:'projet de 8 semaines',d:'Une application Qt/C++ sur Raspberry Pi qui lit des capteurs I2C et SPI, communique en TCP et RS232, avec une carte d\'extension PCB conçue pour l\'occasion.',g:['Qt','C++','I2C/SPI','RS232','PCB']},
  {c:'dev',i:'cards',t:'Applications de révision',s:'utilisées au quotidien',d:'Je crée mes propres applis pour réviser mes cours de BTS : quiz, fiches et petites simulations interactives, rangés par matière dans un portail unique.',g:['HTML/CSS','JavaScript','Python']}
 ];
 const skills=[
@@ -481,7 +484,8 @@ const certifs=[
  ['Engagement','Brevet National de JSP','Six ans de formation chez les Jeunes Sapeurs-Pompiers.'],
  ['Engagement','Aptitude au feu','Certificats d\'aptitude à la lutte contre l\'incendie.']
 ];
-const langues=[['Français',100,'langue maternelle'],['Anglais',62,'B1'],['Espagnol',62,'B1']];
+const langues=[['Français','C2','langue maternelle'],['Anglais','B1',''],['Espagnol','B1','']];
+const NIV=['A1','A2','B1','B2','C1','C2'];
 const perso=[
  ['Gym','Gymnastique & street workout','Ça m\'a apporté de la discipline, de la patience et beaucoup de confiance en moi : les progrès se gagnent semaine après semaine.'],
  ['Dojo','Karaté','Le respect, la maîtrise de soi et la concentration : savoir rester lucide face à quelqu\'un.'],
@@ -492,12 +496,12 @@ const perso=[
 
 /* ---------- rendu ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Voir le code sur GitHub &rarr;</a>`:''}</article></div>`).join('');
+$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article></div>`).join('');
 $('#sk').innerHTML=skills.map(([h,p])=>`<div class="rv"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 const t2=tape.concat(tape).map(x=>`<span>${esc(x)}</span>`).join('');
 $('#mq1').innerHTML=t2;$('#mq2').innerHTML=tape.slice().reverse().concat(tape.slice().reverse()).map(x=>`<span>${esc(x)}</span>`).join('');
 $('#ct').innerHTML=certifs.map(([k,h,p,u])=>u?`<a class="badge rv" href="${u}" target="_blank" rel="noopener"><small>${esc(k)}</small><h3>${esc(h)}</h3><p>${esc(p)}</p></a>`:`<div class="badge rv"><small>${esc(k)}</small><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
-$('#lang').innerHTML=langues.map(([l,v,n])=>`<div><strong>${esc(l)}</strong><i><b data-w="${v}"></b></i><span>${esc(n)}</span></div>`).join('');
+$('#lang').innerHTML=langues.map(([l,v,n])=>{const k=NIV.indexOf(v);return `<div><strong>${esc(l)}</strong><div class="cecrl" role="img" aria-label="${esc(l)} : niveau ${esc(n||v)}">${NIV.map((x,i)=>`<i class="${i<k?'ok':i===k?'cur':''}">${x}</i>`).join('')}${n?`<span>${esc(n)}</span>`:''}</div></div>`}).join('');
 $('#pg').innerHTML=perso.map(([b,h,p,u])=>u?`<a class="pc rv" href="${u}" target="_blank" rel="noopener"><div class="big">${esc(b)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></a>`:`<div class="pc rv"><div class="big">${esc(b)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 
 /* ---------- apparition au scroll ---------- */
