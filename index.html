@@ -48,28 +48,28 @@ a.pc,a.badge{display:block;color:inherit;text-decoration:none}a.pc:hover,a.badge
 
 <style>
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:60}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(27,24,33,.92);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(36,31,46,.95);border-bottom:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.45)}nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--acc) 15%,var(--acc) 85%,transparent);opacity:.85;pointer-events:none}
 nav.sc{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:78px;max-width:1380px}
 nav .logo{font-weight:800;color:var(--ink);font-size:24px;letter-spacing:-.02em;white-space:nowrap}nav .logo:hover{text-decoration:none}
-nav .logo b{color:var(--acc)}
+nav .logo b{color:var(--acc)}nav .logo i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:.8em;color:#1a1206;background:var(--acc);border-radius:7px;padding:2px 7px;margin-right:10px;vertical-align:2px}
 nav .links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav .links a{position:relative;color:#ece8f5;padding:10px 13px;border-radius:9px;font-size:16.5px;font-weight:600;white-space:nowrap;transition:color .2s,background .2s}nav .links a::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s}
 nav .links a.on{color:var(--acc);background:var(--card)}
-nav .links a:hover{color:var(--ink);background:var(--card);text-decoration:none}nav .links a:hover::after{transform:scaleX(.5)}nav .links a.on{color:var(--acc);background:var(--card);text-decoration:none}nav .links a.on::after{transform:scaleX(1)}
+nav .links a:hover{color:var(--acc);background:var(--card);text-decoration:none}nav .links a[href="#contact"]{color:#1a1206;background:var(--acc);margin-left:8px}nav .links a[href="#contact"]::after{display:none}nav .links a[href="#contact"]:hover{background:#f7b47b;color:#1a1206}nav .links a:hover::after{transform:scaleX(.5)}nav .links a.on{color:var(--acc);background:var(--card);text-decoration:none}nav .links a.on::after{transform:scaleX(1)}nav .links a[href="#contact"].on{color:#1a1206;background:var(--acc)}
 #burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
 #burger svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
-@media(max-width:1180px){#burger{display:inline-flex}nav .links{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 20px 18px;background:var(--bg);border-bottom:1px solid var(--line);overflow:visible;max-height:calc(100vh - 78px);overflow-y:auto}nav.open .links{display:flex}nav .links a{padding:13px 14px;font-size:18px}nav .links a::after{left:14px;right:auto;width:28px;bottom:6px}}
+@media(max-width:1260px){#burger{display:inline-flex}nav .links{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 20px 18px;background:var(--bg);border-bottom:1px solid var(--line);overflow:visible;max-height:calc(100vh - 78px);overflow-y:auto}nav.open .links{display:flex}nav .links a{padding:13px 14px;font-size:18px}nav .links a::after{left:14px;right:auto;width:28px;bottom:6px}nav .links a[href="#contact"]{margin:8px 0 0}}
 @media (hover:none){#spot{display:none!important}}
 #spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(500px circle at var(--x,50%) var(--y,30%),rgba(244,162,97,.07),transparent 60%)}
 </style>
 <div id="bar"></div>
 <div id="spot"></div>
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#top">Maxime<b>.</b>RB</a>
+  <a class="logo" href="#top"><i>&gt;_</i>Maxime<b>.RB</b></a>
   <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="links" id="menu">
-    <a href="#apropos">À propos</a><a href="#worldskills">WorldSkills</a><a href="#parcours">Parcours</a><a href="#ceresys">Entreprise</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#certifs">Certifications</a><a href="#perso">Hors écran</a><a href="#thm">Cyber</a><a href="#contact">Contact</a>
+    <a href="#apropos">À propos</a><a href="#worldskills">WorldSkills</a><a href="#parcours">Parcours</a><a href="#ceresys">Entreprise</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#thm">Cyber</a><a href="#certifs">Certifications</a><a href="#perso">Hors écran</a><a href="#contact">Contact</a>
   </div>
 </div></nav>
 
@@ -316,42 +316,6 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 </section>
 
 <style>
-.ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
-.badge{position:relative;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.badge::before{content:"";position:absolute;top:-40%;left:-60%;width:50%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:rotate(20deg);transition:left .7s}
-.badge:hover::before{left:130%}
-.badge small{font-family:"JetBrains Mono",monospace;color:var(--acc2);font-size:12.5px}
-.badge h3{margin:6px 0 4px;font-size:19px}.badge p{margin:0;color:var(--mut);font-size:14.5px}
-.lang{display:grid;gap:14px;margin-top:44px;max-width:640px}
-.lang>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:15.5px}
-.cecrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cecrl i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;padding:5px 0;width:42px;text-align:center;border-radius:8px;border:1px solid var(--line);color:var(--mut)}
-.cecrl i.ok{background:rgba(244,162,97,.14);border-color:rgba(244,162,97,.45);color:var(--ink)}
-.cecrl i.cur{background:var(--acc);border-color:var(--acc);color:#1a1206;font-weight:600}
-.cecrl span{color:var(--mut);font-size:14px;margin-left:6px}
-</style>
-<section id="certifs"><div class="wrap">
-  <h2 class="rv">Certifications, formations &amp; langues</h2>
-  <p class="lead rv">Techniques et humaines. Mes badges vérifiables sont sur <a href="https://www.credly.com/users/maxime-russier-byelousov">mon profil Credly</a>.</p>
-  <div class="ct" id="ct"></div>
-  <h3 class="rv" style="margin:56px 0 0;font-size:22px">Langues <small style="font-weight:400;color:var(--mut);font-size:14px">(niveaux du cadre européen CECRL)</small></h3>
-  <div class="lang rv" id="lang"></div>
-</div></section>
-
-<style>
-#perso{background:linear-gradient(180deg,var(--bg),#241f2e)}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.pc{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.pc .big{font-size:42px;line-height:1;font-weight:700;color:var(--acc2);letter-spacing:-.03em}
-.pc h3{margin:12px 0 6px;font-size:19px}.pc p{margin:0;color:var(--mut);font-size:15px}
-</style>
-<section id="perso"><div class="wrap">
-  <h2 class="rv">Hors écran</h2>
-  <p class="lead rv">Le sport, le corps humain et le voyage : ce qui me recharge, et souvent ce qui m'inspire mes projets.</p>
-  <div class="pg" id="pg"></div>
-</div></section>
-
-<style>
 #thm{background:radial-gradient(ellipse at 70% 0%,rgba(87,211,140,.10),transparent 60%),var(--bg)}
 .thm{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .gauge{position:relative;max-width:380px;width:100%;margin:0 auto;aspect-ratio:1}
@@ -416,6 +380,42 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
       <p class="note rv" id="thmdate">Chiffres mis à jour automatiquement chaque jour (dernier relevé : 21/12/2026).</p>
     </div>
   </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.badge{position:relative;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.badge::before{content:"";position:absolute;top:-40%;left:-60%;width:50%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:rotate(20deg);transition:left .7s}
+.badge:hover::before{left:130%}
+.badge small{font-family:"JetBrains Mono",monospace;color:var(--acc2);font-size:12.5px}
+.badge h3{margin:6px 0 4px;font-size:19px}.badge p{margin:0;color:var(--mut);font-size:14.5px}
+.lang{display:grid;gap:14px;margin-top:44px;max-width:640px}
+.lang>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:15.5px}
+.cecrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cecrl i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;padding:5px 0;width:42px;text-align:center;border-radius:8px;border:1px solid var(--line);color:var(--mut)}
+.cecrl i.ok{background:rgba(244,162,97,.14);border-color:rgba(244,162,97,.45);color:var(--ink)}
+.cecrl i.cur{background:var(--acc);border-color:var(--acc);color:#1a1206;font-weight:600}
+.cecrl span{color:var(--mut);font-size:14px;margin-left:6px}
+</style>
+<section id="certifs"><div class="wrap">
+  <h2 class="rv">Certifications, formations &amp; langues</h2>
+  <p class="lead rv">Techniques et humaines. Mes badges vérifiables sont sur <a href="https://www.credly.com/users/maxime-russier-byelousov">mon profil Credly</a>.</p>
+  <div class="ct" id="ct"></div>
+  <h3 class="rv" style="margin:56px 0 0;font-size:22px">Langues <small style="font-weight:400;color:var(--mut);font-size:14px">(niveaux du cadre européen CECRL)</small></h3>
+  <div class="lang rv" id="lang"></div>
+</div></section>
+
+<style>
+#perso{background:linear-gradient(180deg,var(--bg),#241f2e)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.pc{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pc .big{font-size:42px;line-height:1;font-weight:700;color:var(--acc2);letter-spacing:-.03em}
+.pc h3{margin:12px 0 6px;font-size:19px}.pc p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section id="perso"><div class="wrap">
+  <h2 class="rv">Hors écran</h2>
+  <p class="lead rv">Le sport, le corps humain et le voyage : ce qui me recharge, et souvent ce qui m'inspire mes projets.</p>
+  <div class="pg" id="pg"></div>
 </div></section>
 
 <style>
