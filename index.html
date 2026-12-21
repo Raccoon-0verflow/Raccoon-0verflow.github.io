@@ -212,9 +212,9 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 </style>
 <section id="parcours"><div class="wrap">
   <h2 class="rv">Parcours</h2>
-  <p class="lead rv">Du plus récent au plus ancien. Prochaine étape : une école d'ingénieurs à la rentrée 2027.</p>
+  <p class="lead rv">Des Jeunes Sapeurs-Pompiers à l'école d'ingénieurs, en passant par le BTS et la compétition.</p>
   <div class="tl">
-    <div class="st now rv"><time>Aujourd'hui</time><h3>BTS CIEL 2e année et préparation des nationales WorldSkills</h3><p>Lycée Édouard Branly, Lyon. Entraînement sur l'étape nationale du métier 39, prévue en mars 2027.</p></div>
+    <div class="st now rv"><time>2027 →</time><h3>École d'ingénieurs</h3><p>Réseaux, systèmes et cybersécurité, en alternance ou sous statut étudiant.</p></div>
     <div class="st rv"><time>Novembre 2026</time><h3>1er aux régionales WorldSkills</h3><p>Métier 39, Administration des systèmes et des réseaux.</p></div>
     <div class="st rv"><time>Mai - juillet 2026</time><h3>Technicien support niveau 2 - CERESYS</h3><p>Stage dans une ESN à Dardilly, prolongé par un CDD.</p></div>
     <div class="st rv"><time>2025 - 2027</time><h3>BTS CIEL option Informatique et Réseaux</h3><p>Lycée Édouard Branly, Lyon. Cybersécurité, informatique et réseaux, électronique.</p></div>
@@ -344,7 +344,18 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .tk b{position:relative;display:block;font-size:34px;line-height:1.05;letter-spacing:-.03em}
 .tk span{position:relative;display:block;color:var(--mut);font-size:14px;margin-top:6px}
 .tk .w{grid-column:span 3;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.tk .w b{font-size:22px;color:#e5e4e2}.tk a.w{transition:transform .25s,border-color .25s}
+.tk a.w{display:flex;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative;overflow:hidden}
+.tk .w b{font-size:20px}
+.tk .lg{grid-column:span 1;display:flex;align-items:center;gap:16px}
+.tk .lg:has(.diamond){grid-column:span 2}
+.tk .lg b{font-size:24px}.tk .lg span{margin:0 0 2px}.tk .lg em{position:relative;display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:2px}
+.sh{position:relative;flex:none;width:44px;height:50px;clip-path:polygon(50% 0,100% 22%,100% 72%,50% 100%,0 72%,0 22%);transition:transform .4s}
+.sh::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.5s infinite}
+.sh.gold{background:linear-gradient(160deg,#ffe08a,#d4a017 55%,#8a6410)}
+.sh.diamond{background:linear-gradient(160deg,#e8fbff,#7fdcff 45%,#3a7bd5)}
+.tk .lg:hover .sh{transform:rotateY(180deg) scale(1.08)}
+.tk .lg:has(.diamond){border-color:rgba(127,220,255,.45);box-shadow:0 0 0 1px rgba(127,220,255,.12),0 10px 40px rgba(76,201,240,.15)}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}.tk a.w{transition:transform .25s,border-color .25s}
 .tk .go{position:relative;font-style:normal;font-weight:600;padding:12px 20px;border-radius:12px;border:1px solid var(--ok);color:var(--ok);transition:background .25s,color .25s}
 .tk a.w:hover{border-color:var(--ok);transform:translateY(-3px)}.tk a.w:hover .go{background:var(--ok);color:#0d1f14}
 .tk a.w::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(87,211,140,.18),transparent 65%);opacity:0;transition:opacity .3s}.tk a.w:hover::before{opacity:1}
@@ -362,19 +373,21 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
         <circle class="trk" cx="100" cy="100" r="80"/>
         <circle class="val" cx="100" cy="100" r="80" id="gv"/>
       </svg>
-      <div class="ctr"><small>TOP</small><b>1&nbsp;%</b><span>des joueurs<br>dans le monde</span></div>
+      <div class="ctr"><small>TOP</small><b id="thmtop">1&nbsp;%</b><span>des joueurs<br>dans le monde</span></div>
     </div>
     <div>
       <div class="tk">
-        <div class="rv"><b data-n="304">304</b><span>salles terminées</span></div>
-        <div class="rv"><b data-n="38">38</b><span>badges obtenus</span></div>
-        <div class="rv"><b data-n="109">109</b><span>jours d'affilée (record)</span></div>
-        <div class="rv"><b data-n="28076">28 076</b><span>points</span></div>
-        <div class="rv"><b data-n="13">13</b><span>niveau atteint</span></div>
-        <div class="rv"><b data-n="18923" data-suf="e">18 923e</b><span>au classement mondial</span></div>
-        <a class="w rv" href="https://tryhackme.com/p/MaxouilleLaBidouille" target="_blank" rel="noopener" style="display:flex;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative;overflow:hidden"><div><b>Ligue Platine</b><span>Profil public : MaxouilleLaBidouille</span></div><i class="go">Voir mon profil &rarr;</i></a>
+        <div class="rv"><b data-k="completedRoomsNumber" data-n="304">304</b><span>salles terminées</span></div>
+        <div class="rv"><b data-k="badgesNumber" data-n="38">38</b><span>badges obtenus</span></div>
+        <div class="rv"><b data-k="largestStreak" data-n="109">109</b><span>jours d'affilée (record)</span></div>
+        <div class="rv"><b data-k="totalPoints" data-n="28076">28 076</b><span>points</span></div>
+        <div class="rv"><b data-k="level" data-n="13">13</b><span>niveau atteint</span></div>
+        <div class="rv"><b data-k="rank" data-n="18923" data-suf="e">18 923e</b><span>au classement mondial</span></div>
+        <div class="lg rv"><i class="sh gold"></i><div><span>Ligue actuelle</span><b>Gold</b></div></div>
+        <div class="lg rv"><i class="sh diamond"></i><div><span>Ligue record</span><b>Diamond</b><em>la plus haute de TryHackMe</em></div></div>
+        <a class="w rv" href="https://tryhackme.com/p/MaxouilleLaBidouille" target="_blank" rel="noopener"><div><b>MaxouilleLaBidouille</b><span>Profil public TryHackMe</span></div><i class="go">Voir mon profil &rarr;</i></a>
       </div>
-      <p class="note rv">Chiffres relevés le 21 décembre 2026, ils évoluent chaque semaine.</p>
+      <p class="note rv" id="thmdate">Chiffres mis à jour automatiquement chaque jour (dernier relevé : 21/12/2026).</p>
     </div>
   </div>
 </div></section>
@@ -485,6 +498,10 @@ addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=
 addEventListener('pointermove',e=>{const s=$('#spot').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')},{passive:true});
 
 /* ---------- TryHackMe ---------- */
+fetch('thm.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ $$('.tk [data-k]').forEach(b=>{const v=d[b.dataset.k];if(typeof v==='number'){b.dataset.n=v;if(!b.closest('.in'))b.textContent=v.toLocaleString('fr-FR')+(b.dataset.suf||'')}});
+ if(typeof d.topPercentage==='number')$('#thmtop').innerHTML=d.topPercentage+'&nbsp;%';
+ if(d.updated){const [y,m,j]=d.updated.split('-');$('#thmdate').textContent='Chiffres mis à jour automatiquement chaque jour (dernier relevé : '+j+'/'+m+'/'+y+').'}}).catch(()=>{});
 {const g=$('#gv'),C=2*Math.PI*80;const go=()=>g.style.strokeDasharray=(C*.99)+' '+C;
  if(RM)go();else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){go();o.disconnect()}}),{threshold:.3}).observe($('#gauge'));
  $$('.tk>div,.tk>a').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));}

@@ -1,0 +1,32 @@
+name: Mise à jour TryHackMe
+on:
+  schedule:
+    - cron: "17 3 * * *"   # tous les jours vers 4 h (heure de Paris)
+  workflow_dispatch:        # bouton "Run workflow" pour lancer à la main
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire le profil public
+        run: |
+          set -e
+          curl -fsS -A "Mozilla/5.0 (portfolio Raccoon-0verflow)" \
+            "https://tryhackme.com/api/v2/public-profile?username=MaxouilleLaBidouille" -o brut.json
+          # si la réponse n'est pas valide, on garde l'ancien fichier
+          jq -e '.status=="success" and (.data.totalPoints|type=="number")' brut.json
+          jq -c --arg d "$(date -u +%F)" '.data | {totalPoints,completedRoomsNumber,badgesNumber,largestStreak,level,rank,topPercentage,updated:$d}' brut.json > thm.json
+          rm brut.json
+          cat thm.json
+      - name: Enregistrer si les chiffres ont changé
+        run: |
+          if [ "$(git show HEAD:thm.json | jq -cS 'del(.updated)')" = "$(jq -cS 'del(.updated)' thm.json)" ]; then
+            echo "Rien de nouveau"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add thm.json
+          git commit -m "TryHackMe : chiffres du $(date -u +%F)"
+          git push
