@@ -407,8 +407,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <p class="lead rv" style="margin:0 auto">Vous représentez une école, une entreprise qui cherche un alternant, ou un projet vous a simplement intrigué ? Je serai ravi d'en discuter avec vous.</p>
   <div class="cta rv">
     <button class="btn p" id="copy" type="button">Copier mon e-mail</button>
-    <a class="btn" href="https://github.com/Raccoon-0verflow">GitHub</a>
-    <a class="btn" href="https://tryhackme.com/p/MaxouilleLaBidouille">TryHackMe</a>
+    <a class="btn" href="https://github.com/Raccoon-0verflow" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://tryhackme.com/p/MaxouilleLaBidouille" target="_blank" rel="noopener">TryHackMe</a>
   </div>
   <p class="mail rv">maxime.rb@orange.fr</p>
 </div></section>
@@ -496,6 +496,9 @@ if(!RM&&matchMedia('(pointer:fine)').matches){$$('.pjw').forEach(w=>{const c=w.f
 const nav=$('#nav'),bar=$('#bar'),secs=$$('section[id]'),lk=$$('nav .links a');
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('sc',h.scrollTop>20);let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});lk.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
 addEventListener('pointermove',e=>{const s=$('#spot').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')},{passive:true});
+
+/* ---------- liens externes : toujours dans un nouvel onglet ---------- */
+$$('a[href^="http"]').forEach(a=>{if(a.host!==location.host){a.target='_blank';a.rel='noopener'}});
 
 /* ---------- TryHackMe ---------- */
 fetch('thm.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
