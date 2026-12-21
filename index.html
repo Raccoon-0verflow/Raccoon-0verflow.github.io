@@ -6,6 +6,17 @@
 <title>Maxime Russier-Byelousov - Portfolio</title>
 <meta name="claude:search" content="Portfolio personnel d'un étudiant en administration systèmes et réseaux : parcours, compétition WorldSkills, expérience en entreprise, projets, certifications et centres d'intérêt. Page sombre avec un réseau de nœuds animé, un terminal qui se tape tout seul et des sections qui apparaissent au défilement. Aussi : CV en ligne, site vitrine, page perso.">
 <meta name="description" content="Maxime Russier-Byelousov - étudiant BTS CIEL, 1er aux sélections régionales WorldSkills 2026 (Administration des systèmes et des réseaux).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raccoon-0verflow.github.io/">
+<meta property="og:title" content="Maxime Russier-Byelousov - Portfolio">
+<meta property="og:description" content="Étudiant BTS CIEL, 1er aux sélections régionales WorldSkills 2026 (Administration des systèmes et des réseaux).">
+<meta property="og:image" content="https://raccoon-0verflow.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%9D%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -20,10 +31,10 @@ h2{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;letter-spacin
 section{padding:96px 0;position:relative}
 .lead{color:var(--mut);max-width:62ch;margin:0 0 40px}
 .mono{font-family:"JetBrains Mono",monospace}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 .trait,.mod,.pc,.badge,.sk div{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
 .trait:hover,.mod:hover,.pc:hover,.badge:hover,.sk div:hover{border-color:var(--acc);transform:translateY(-3px);background:#352f43;box-shadow:0 0 0 3px rgba(244,162,97,.2)}
@@ -45,7 +56,9 @@ nav .logo b{color:var(--acc)}
 nav .links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav .links a{color:var(--mut);padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
 nav .links a:hover,nav .links a.on{color:var(--ink);background:var(--card);text-decoration:none}
-@media(max-width:820px){nav .links{display:none}}
+#burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+#burger svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
+@media(max-width:820px){#burger{display:inline-flex}nav .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 20px 18px;background:var(--bg);border-bottom:1px solid var(--line);overflow:visible;max-height:calc(100vh - 64px);overflow-y:auto}nav.open .links{display:flex}nav .links a{padding:12px 14px;font-size:17px}}
 @media (hover:none){#spot{display:none!important}}
 #spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(500px circle at var(--x,50%) var(--y,30%),rgba(244,162,97,.07),transparent 60%)}
 </style>
@@ -53,7 +66,8 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:var(--card);text-
 <div id="spot"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Maxime<b>.</b>RB</a>
-  <div class="links">
+  <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="links" id="menu">
     <a href="#apropos">À propos</a><a href="#worldskills">WorldSkills</a><a href="#parcours">Parcours</a><a href="#ceresys">Entreprise</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#certifs">Certifications</a><a href="#perso">Hors écran</a><a href="#thm">Cyber</a><a href="#contact">Contact</a>
   </div>
 </div></nav>
@@ -101,7 +115,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
       <div class="cta">
         <a class="btn p" href="#worldskills">Voir le parcours</a>
         <a class="btn" href="#projets">Mes projets</a>
-        <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn" href="cv.pdf" download="CV_Maxime_Russier-Byelousov.pdf">Mon CV (PDF)</a>
       </div>
     </div>
     <div class="term" aria-label="Terminal de présentation">
@@ -125,7 +139,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
   <div class="rv"><b data-n="8">8</b><span>certifications &amp; formations</span></div>
   <div class="rv"><b data-n="2">2</b><span>mois en entreprise chez CERESYS</span></div>
   <div class="rv"><b data-n="6">6</b><span>ans chez les Jeunes Sapeurs-Pompiers</span></div>
-  <div class="rv"><b data-n="9" data-suf="+">9+</b><span>projets techniques menés</span></div>
+  <div class="rv"><b data-n="8">8</b><span>projets techniques présentés</span></div>
 </div>
 
 <style>
@@ -269,7 +283,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 </style>
 <section id="projets"><div class="wrap">
   <h2 class="rv">Projets</h2>
-  <p class="lead rv">Ce que je construis en dehors des cours, pour apprendre en vrai. Passe la souris dessus.</p>
+  <p class="lead rv">Ce que je construis en dehors des cours, pour apprendre en vrai.</p>
   <div class="filters rv" role="group" aria-label="Filtrer les projets">
     <button class="on" data-f="all">Tout</button><button data-f="infra">Infra &amp; réseau</button><button data-f="dev">Développement</button><button data-f="iot">Électronique &amp; IoT</button><button data-f="ia">IA &amp; 3D</button>
   </div>
@@ -309,7 +323,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .lang span{color:var(--mut);font-size:14px}
 </style>
 <section id="certifs"><div class="wrap">
-  <h2 class="rv">Certifications &amp; langues</h2>
+  <h2 class="rv">Certifications, formations &amp; langues</h2>
   <p class="lead rv">Techniques et humaines. Mes badges vérifiables sont sur <a href="https://www.credly.com/users/maxime-russier-byelousov">mon profil Credly</a>.</p>
   <div class="ct" id="ct"></div>
   <h3 class="rv" style="margin:56px 0 0;font-size:22px">Langues</h3>
@@ -410,12 +424,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <h2 class="rv">Et si on échangeait&nbsp;?</h2>
   <p class="lead rv" style="margin:0 auto">Vous représentez une école, une entreprise qui cherche un alternant, ou un projet vous a simplement intrigué ? Je serai ravi d'en discuter avec vous.</p>
   <div class="cta rv">
-    <button class="btn p" id="copy" type="button">Copier mon e-mail</button>
+    <a class="btn p" href="mailto:maxime.rb@orange.fr">M'écrire</a>
+    <a class="btn" href="cv.pdf" download="CV_Maxime_Russier-Byelousov.pdf">Télécharger mon CV (PDF)</a>
+    <button class="btn" id="copy" type="button">Copier mon e-mail</button>
     <a class="btn" href="https://github.com/Raccoon-0verflow" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://tryhackme.com/p/MaxouilleLaBidouille" target="_blank" rel="noopener">TryHackMe</a>
     <a class="btn" href="https://www.credly.com/users/maxime-russier-byelousov" target="_blank" rel="noopener">Credly</a>
   </div>
-  <p class="mail rv">maxime.rb@orange.fr</p>
+  <p class="mail rv"><a href="mailto:maxime.rb@orange.fr" style="color:inherit">maxime.rb@orange.fr</a></p>
 </div></section>
 <footer><div class="wrap"><span>© 2026 Maxime Russier-Byelousov · Lyon</span><span class="mono">built by a raccoon 🦝</span></div></footer>
 <div id="toast" role="status">Adresse copiée</div>
@@ -440,11 +456,11 @@ const ico={
 const projets=[
  {c:'infra',i:'srv',t:'Plateforme de révision WorldSkills',s:'v28 · en production',d:'Ma plateforme Docker pour préparer la compétition : TP réseau, révision quotidienne de commandes, cours de mes profs rangés par enseignant, outil de diagnostic de mes VM. Remise à mon professeur comme projet de fin d\'année.',g:['Docker','Python','HTML/CSS','Cisco IOS']},
  {c:'infra',i:'net',t:'Homelab Proxmox + GNS3',s:'tourne 24/7',d:'Un nœud Proxmox VE (i9, 32 Go) qui héberge mes VM d\'entraînement Windows/Linux et un serveur GNS3 avec les vraies images IOSv, plus un correcteur aussi strict qu\'un jury.',g:['Proxmox VE','GNS3','IOSv','Windows Server','Debian']},
- {c:'ia',i:'mic',t:'JARVIS',s:'en développement',d:'Mon assistant vocal personnel, 100 % local : mot de réveil, reconnaissance vocale, LLM local via Ollama, et actions sur le PC (ouvrir des dossiers, lancer des applis, chercher, faire un récap de cours).',g:['Python','Ollama','STT','LLM local']},
+ {c:'ia',i:'mic',t:'JARVIS',s:'en développement',d:'Mon assistant vocal personnel, 100 % local : mot de réveil, reconnaissance vocale, LLM local via Ollama, et actions sur le PC (ouvrir des dossiers, lancer des applis, chercher, faire un récap de cours).',g:['Python','Ollama','STT','LLM local'],u:'https://github.com/Raccoon-0verflow/Jarvis'},
  {c:'ia',i:'body',t:'Anatomie 3D interactive',s:'prototype',d:'Une appli qui montre le corps humain en couches (peau, muscles, os) et affiche en temps réel les muscles sollicités selon la posture. Premier prototype : coude avec biceps et triceps colorés selon leur activation.',g:['Blender','Unity','C#','Z-Anatomy','MediaPipe']},
- {c:'dev',i:'web',t:'Proxmox Manager',s:'appli web',d:'Une application web pour piloter Proxmox à distance : authentification JWT, cycle de vie des VM, snapshots, métriques en temps réel.',g:['FastAPI','Python','JWT','Docker Compose']},
+ {c:'dev',i:'web',t:'Proxmox Manager',s:'appli web',d:'Une application web pour piloter Proxmox à distance : authentification JWT, cycle de vie des VM, snapshots, métriques en temps réel.',g:['FastAPI','Python','JWT','Docker Compose'],u:'https://github.com/Raccoon-0verflow/pve-manager'},
  {c:'infra',i:'chart',t:'Supervision Windows',s:'déployé',d:'Une stack de supervision complète installée en PowerShell : windows_exporter, Prometheus et des tableaux de bord Grafana filtrables par serveur.',g:['Prometheus','Grafana','PowerShell']},
- {c:'iot',i:'qt',t:'Raspberry Pi & capteurs',s:'projet de 8 semaines',d:'Une application Qt/C++ sur Raspberry Pi qui lit des capteurs I2C et SPI, communique en TCP et RS232, avec une carte d\'extension PCB conçue pour l\'occasion.',g:['Qt','C++','I2C/SPI','RS232','PCB']},
+ {c:'iot',i:'qt',t:'Raspberry Pi & capteurs',s:'projet de 8 semaines',d:'Une application Qt/C++ sur Raspberry Pi qui lit des capteurs I2C et SPI, communique en TCP et RS232, avec une carte d\'extension PCB conçue pour l\'occasion.',g:['Qt','C++','I2C/SPI','RS232','PCB'],u:'https://github.com/Raccoon-0verflow/projet-qt'},
  {c:'dev',i:'cards',t:'Applications de révision',s:'utilisées au quotidien',d:'Je crée mes propres applis pour réviser mes cours de BTS : quiz, fiches et petites simulations interactives, rangés par matière dans un portail unique.',g:['HTML/CSS','JavaScript','Python']}
 ];
 const skills=[
@@ -477,7 +493,7 @@ const perso=[
 
 /* ---------- rendu ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article></div>`).join('');
+$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Voir le code sur GitHub &rarr;</a>`:''}</article></div>`).join('');
 $('#sk').innerHTML=skills.map(([h,p])=>`<div class="rv"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 const t2=tape.concat(tape).map(x=>`<span>${esc(x)}</span>`).join('');
 $('#mq1').innerHTML=t2;$('#mq2').innerHTML=tape.slice().reverse().concat(tape.slice().reverse()).map(x=>`<span>${esc(x)}</span>`).join('');
@@ -502,6 +518,10 @@ if(!RM&&matchMedia('(pointer:fine)').matches){$$('.pjw').forEach(w=>{const c=w.f
 const nav=$('#nav'),bar=$('#bar'),secs=$$('section[id]'),lk=$$('nav .links a');
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('sc',h.scrollTop>20);let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});lk.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
 addEventListener('pointermove',e=>{const s=$('#spot').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')},{passive:true});
+
+/* ---------- menu mobile ---------- */
+{const b=$('#burger');const set=o=>{nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};
+ b.addEventListener('click',()=>set(!nav.classList.contains('open')));lk.forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 
 /* ---------- liens externes : toujours dans un nouvel onglet ---------- */
 $$('a[href^="http"]').forEach(a=>{if(a.host!==location.host){a.target='_blank';a.rel='noopener'}});
