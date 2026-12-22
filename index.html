@@ -140,7 +140,7 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
   <div class="rv"><b data-n="8">8</b><span>certifications &amp; formations</span></div>
   <div class="rv"><b data-n="2">2</b><span>mois en entreprise chez CERESYS</span></div>
   <div class="rv"><b data-n="6">6</b><span>ans chez les Jeunes Sapeurs-Pompiers</span></div>
-  <div class="rv"><b data-n="8">8</b><span>projets techniques présentés</span></div>
+  <div class="rv"><b data-n="9">9</b><span>projets techniques présentés</span></div>
 </div>
 
 <style>
@@ -281,11 +281,13 @@ h1 .g::after{color:#ff5d8f;animation:gl 2.7s infinite steps(1) reverse;clip-path
 .pj p{color:var(--mut);font-size:15.5px;margin:12px 0 16px}
 .pj .tg{display:flex;flex-wrap:wrap;gap:6px}
 .pj .tg span{font-size:12.5px;padding:4px 9px;border-radius:6px;background:var(--bg);color:#d3dae6;font-family:"JetBrains Mono",monospace}
-.pj .pjgo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 18px;border-radius:10px;background:var(--acc);color:#1a1206;font-weight:700;font-size:15px;border:1px solid var(--acc);transition:transform .15s,box-shadow .2s,background .2s}
+.pj .pjbtns{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pj .pjgo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:10px;background:var(--acc);color:#1a1206;font-weight:700;font-size:15px;border:1px solid var(--acc);transition:transform .15s,box-shadow .2s,background .2s}
 .pj .pjgo svg{width:18px;height:18px;fill:currentColor;flex:none}
 .pj .pjgo span{transition:transform .2s}
 .pj .pjgo:hover{text-decoration:none;background:#f7b47b;box-shadow:0 0 0 4px rgba(244,162,97,.25);transform:translateY(-2px)}
 .pj .pjgo:hover span{transform:translateX(4px)}
+.pj .pjgo.alt{background:transparent;color:var(--acc)}.pj .pjgo.alt:hover{background:rgba(244,162,97,.12);color:var(--acc)}
 </style>
 <section id="projets"><div class="wrap">
   <h2 class="rv">Projets</h2>
@@ -458,10 +460,12 @@ const ico={
  net:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 17M12 11.5l5.5 5.5"/>',
  cards:'<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v13"/>',
  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
+ car:'<path d="M3 15l2-5h9l4 3h3v3H3z"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M14 10l1-3h3"/>',
  qt:'<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M7 9l3 3-3 3M13 15h4"/>'
 };
 const projets=[
  {c:'infra',i:'srv',t:'Plateforme de révision WorldSkills',s:'v28 · en production',d:'Ma plateforme Docker pour préparer la compétition : TP réseau, révision quotidienne de commandes, cours de mes profs rangés par enseignant, outil de diagnostic de mes VM. Remise à mon professeur comme projet de fin d\'année.',g:['Docker','Python','HTML/CSS','Cisco IOS']},
+ {c:'ia',i:'car',t:'F1 2024 pièce par pièce',s:'site en ligne · FR / EN',d:'Une Formule 1 en 3D, construite selon le règlement technique FIA 2024, à démonter dans le navigateur jusqu\'aux boulons : environ 1 750 pièces avec leur fiche, moteur V6, turbo, ERS, boîte 8 rapports et freins animés, et une scène à pleine vitesse avec flux d\'air, appui et traînée.',g:['JavaScript','three.js','3D','Physique'],l:'https://raccoon-0verflow.github.io/f1-2024/',u:'https://github.com/Raccoon-0verflow/f1-2024'},
  {c:'infra',i:'net',t:'Homelab Proxmox + GNS3',s:'tourne 24/7',d:'Un nœud Proxmox VE (i9, 32 Go) qui héberge mes VM d\'entraînement Windows/Linux et un serveur GNS3 avec les vraies images IOSv, plus un correcteur aussi strict qu\'un jury.',g:['Proxmox VE','GNS3','IOSv','Windows Server','Debian']},
  {c:'ia',i:'mic',t:'JARVIS',s:'en développement',d:'Mon assistant vocal personnel, 100 % local : mot de réveil, reconnaissance vocale, LLM local via Ollama, et actions sur le PC (ouvrir des dossiers, lancer des applis, chercher, faire un récap de cours).',g:['Python','Ollama','STT','LLM local']},
  {c:'ia',i:'body',t:'Anatomie 3D interactive',s:'prototype',d:'Une appli qui montre le corps humain en couches (peau, muscles, os) et affiche en temps réel les muscles sollicités selon la posture. Premier prototype : coude avec biceps et triceps colorés selon leur activation.',g:['Blender','Unity','C#','Z-Anatomy','MediaPipe']},
@@ -501,7 +505,7 @@ const perso=[
 
 /* ---------- rendu ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="pjgo" href="${esc(p.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Voir le projet sur GitHub<span aria-hidden="true">→</span></a>`:''}</article></div>`).join('');
+$('#pgrid').innerHTML=projets.map(p=>`<div class="pjw rv" data-c="${p.c}"><article class="pj"><div class="ic"><svg viewBox="0 0 24 24">${ico[p.i]}</svg></div><h3>${esc(p.t)}</h3><span class="st2">${esc(p.s)}</span><p>${esc(p.d)}</p><div class="tg">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u||p.l?`<div class="pjbtns">${p.l?`<a class="pjgo" href="${esc(p.l)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Voir le projet en ligne<span aria-hidden="true">→</span></a>`:''}${p.u?`<a class="pjgo${p.l?' alt':''}" href="${esc(p.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>${p.l?'Code sur GitHub':'Voir le projet sur GitHub'}<span aria-hidden="true">→</span></a>`:''}</div>`:''}</article></div>`).join('');
 $('#sk').innerHTML=skills.map(([h,p])=>`<div class="rv"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 const t2=tape.concat(tape).map(x=>`<span>${esc(x)}</span>`).join('');
 $('#mq1').innerHTML=t2;$('#mq2').innerHTML=tape.slice().reverse().concat(tape.slice().reverse()).map(x=>`<span>${esc(x)}</span>`).join('');
